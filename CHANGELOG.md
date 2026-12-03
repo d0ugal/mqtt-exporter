@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.26.93](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.92...v1.26.93) (2026-12-03)
+
+
+### Bug Fixes
+
+* update google.golang.org/genproto/googleapis/api digest to 22e8acf ([d3f52d2](https://github.com/d0ugal/mqtt-exporter/commit/d3f52d2bfd3cf23b51794a39c29d5bbeff3a62a5))
+* update google.golang.org/genproto/googleapis/api digest to 28d205f ([30d6832](https://github.com/d0ugal/mqtt-exporter/commit/30d68323dc5ed820be0212640c5aef339deb0194))
+* update google.golang.org/genproto/googleapis/rpc digest to 22e8acf ([7f02275](https://github.com/d0ugal/mqtt-exporter/commit/7f02275152f113ccbbff13b47954620f96ca746a))
+* update google.golang.org/genproto/googleapis/rpc digest to 28d205f ([4e8ad37](https://github.com/d0ugal/mqtt-exporter/commit/4e8ad372471dfabbdff3d0961191e9c38d606c5e))
+* update google.golang.org/genproto/googleapis/rpc digest to 828f6ef ([f5d4cee](https://github.com/d0ugal/mqtt-exporter/commit/f5d4cee8fda97531c051db757a1a4e6ad2730ca2))
+
 ## [1.26.92](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.91...v1.26.92) (2026-12-01)
 
 
