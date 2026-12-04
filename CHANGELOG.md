@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.26.94](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.93...v1.26.94) (2026-12-04)
+
+
+### Bug Fixes
+
+* update opentelemetry-go monorepo to v1.48.0 ([93f717e](https://github.com/d0ugal/mqtt-exporter/commit/93f717e6dcf0b9375a135a68642003836598456c))
+
 ## [1.26.93](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.92...v1.26.93) (2026-12-03)
 
 
