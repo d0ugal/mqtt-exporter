@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.26.95](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.94...v1.26.95) (2026-12-05)
+
+
+### Bug Fixes
+
+* update module golang.org/x/crypto to v0.60.0 ([b3982de](https://github.com/d0ugal/mqtt-exporter/commit/b3982de12734070302feb173ef1a585e68e10a83))
+
 ## [1.26.94](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.93...v1.26.94) (2026-12-04)
 
 
