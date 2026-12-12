@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.26.96](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.95...v1.26.96) (2026-12-12)
+
+
+### Bug Fixes
+
+* update go toolchain directive to v1.27.5 ([a3c8e58](https://github.com/d0ugal/mqtt-exporter/commit/a3c8e586ce319229480263289bb906236a1c0468))
+* update google.golang.org/genproto/googleapis/api digest to ec42e8b ([9116b82](https://github.com/d0ugal/mqtt-exporter/commit/9116b8204aa44227282c268b33d4a4b87602a4bb))
+* update google.golang.org/genproto/googleapis/rpc digest to ec42e8b ([2f587cc](https://github.com/d0ugal/mqtt-exporter/commit/2f587cc26145b3a90021dd867b5e3853f7d43c4a))
+* update module github.com/bytedance/sonic to v1.16.0 ([cfd0345](https://github.com/d0ugal/mqtt-exporter/commit/cfd03456e386e2b9a6e62fd00fad328807545894))
+* update module go.mongodb.org/mongo-driver/v2 to v2.11.0 ([bf467f3](https://github.com/d0ugal/mqtt-exporter/commit/bf467f305d4c13d9b961c7eb4e908d4e22b8fcf0))
+* update module go.opentelemetry.io/proto/otlp to v1.12.0 ([60ed191](https://github.com/d0ugal/mqtt-exporter/commit/60ed191418dd807073a703cbcf465cb1a888a4cc))
+* update module golang.org/x/arch to v0.34.0 ([faf920d](https://github.com/d0ugal/mqtt-exporter/commit/faf920d2dced3532e9f22a475db431ff4fbb9b5e))
+* update module golang.org/x/crypto to v0.61.0 ([6e9f302](https://github.com/d0ugal/mqtt-exporter/commit/6e9f30251581bf5b8ca215da768094ad8a8bc488))
+* update module golang.org/x/net to v0.64.0 ([5e3f03e](https://github.com/d0ugal/mqtt-exporter/commit/5e3f03e3e4e6e8ef3015fa2da2c15525499b3f2a))
+* update module google.golang.org/grpc to v1.85.1 ([cbe4662](https://github.com/d0ugal/mqtt-exporter/commit/cbe4662d611cd416a7e934d42c0a116843d88864))
+
 ## [1.26.95](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.94...v1.26.95) (2026-12-08)
 
 
