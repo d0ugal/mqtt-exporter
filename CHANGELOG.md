@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.26.97](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.96...v1.26.97) (2026-12-15)
+
+
+### Bug Fixes
+
+* update google.golang.org/genproto/googleapis/api digest to 5f09e1c ([fbdf7fa](https://github.com/d0ugal/mqtt-exporter/commit/fbdf7fac6fff5ea9844e778367f5844125b7bb78))
+
 ## [1.26.96](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.95...v1.26.96) (2026-12-13)
 
 
