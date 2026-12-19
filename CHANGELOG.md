@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.26.98](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.97...v1.26.98) (2026-12-19)
+
+
+### Bug Fixes
+
+* update google.golang.org/genproto/googleapis/rpc digest to 5f09e1c ([4bb4496](https://github.com/d0ugal/mqtt-exporter/commit/4bb4496a11ead5f009ffbaaba9d169c7ad1a14ba))
+* update module github.com/gabriel-vasile/mimetype to v1.4.17 ([7594d8d](https://github.com/d0ugal/mqtt-exporter/commit/7594d8d208632101fd71465d47e1da460aa6ae33))
+* update module github.com/grpc-ecosystem/grpc-gateway/v2 to v2.35.0 ([88c9dd5](https://github.com/d0ugal/mqtt-exporter/commit/88c9dd5132aca6d002902a1d3eacdd4bccd9f30d))
+* update module github.com/klauspost/compress to v1.21.0 ([e469781](https://github.com/d0ugal/mqtt-exporter/commit/e4697817bef5c9ff9b66b4fcaa10c38d0dd6c424))
+* update module golang.org/x/crypto to v0.62.0 ([9df69c5](https://github.com/d0ugal/mqtt-exporter/commit/9df69c5c74ee913d8744ed991be6246101287522))
+
 ## [1.26.97](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.96...v1.26.97) (2026-12-15)
 
 
