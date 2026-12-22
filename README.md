@@ -159,6 +159,12 @@ All environment variables are prefixed with `MQTT_EXPORTER_`:
 - `MQTT_EXPORTER_LOG_LEVEL` - Log level: debug, info, warn, error (default: "info")
 - `MQTT_EXPORTER_LOG_FORMAT` - Log format: json, text (default: "json")
 
+## Grafana Dashboard
+
+![MQTT Exporter dashboard](dashboards/mqtt-exporter.png)
+
+An example dashboard is in [`dashboards/mqtt-exporter.json`](dashboards/mqtt-exporter.json). In Grafana, go to **Dashboards > New > Import**, upload the file and choose your Prometheus-compatible data source. The `job` variable is filled in from your scrape configuration.
+
 ## Development
 
 ### Building
