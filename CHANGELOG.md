@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.26.99](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.98...v1.26.99) (2026-12-24)
+
+
+### Bug Fixes
+
+* update module github.com/cenkalti/backoff/v7 to v7.1.1 ([3c79071](https://github.com/d0ugal/mqtt-exporter/commit/3c79071d31ebdf6cf0bc45ead10bc3d552f1df00))
+* update module github.com/grafana/pyroscope-go/godeltaprof to v0.1.13 ([f7e3650](https://github.com/d0ugal/mqtt-exporter/commit/f7e3650a2bf176ebf8e9a7238caf0fb1b640f391))
+* update module github.com/pandatix/go-abnf to v0.6.0 ([48c33de](https://github.com/d0ugal/mqtt-exporter/commit/48c33dea81ce3f6152d0a702b4f158f9dc59d7eb))
+* update module github.com/prometheus/common to v0.75.0 ([238caef](https://github.com/d0ugal/mqtt-exporter/commit/238caef2afb296b23798611cbcd4fde50e4539fe))
+
 ## [1.26.98](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.97...v1.26.98) (2026-12-22)
 
 
