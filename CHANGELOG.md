@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.26.100](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.99...v1.26.100) (2026-12-26)
+
+
+### Bug Fixes
+
+* update module github.com/bytedance/gopkg to v0.2.0 ([4b98f44](https://github.com/d0ugal/mqtt-exporter/commit/4b98f4469e7e5045962a1c9cf70f5009809affde))
+* update module github.com/cenkalti/backoff/v7 to v7.1.3 ([d3350d5](https://github.com/d0ugal/mqtt-exporter/commit/d3350d5193e73bda6216fa11f43b3c26435cef3d))
+* update module github.com/gin-gonic/gin to v1.13.0 ([7f449ed](https://github.com/d0ugal/mqtt-exporter/commit/7f449edd9df7a4c59453de6644dfec2c6e87dce3))
+
 ## [1.26.99](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.98...v1.26.99) (2026-12-24)
 
 
