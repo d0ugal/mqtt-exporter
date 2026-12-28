@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.26.102](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.101...v1.26.102) (2026-12-28)
+
+
+### Bug Fixes
+
+* update module github.com/cenkalti/backoff/v7 to v7.1.5 ([b152c1f](https://github.com/d0ugal/mqtt-exporter/commit/b152c1fd4ebc7dfc04f76c23e30240cccb6b829f))
+
 ## [1.26.101](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.100...v1.26.101) (2026-12-27)
 
 
