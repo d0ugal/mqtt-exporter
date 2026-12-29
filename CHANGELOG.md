@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.26.103](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.102...v1.26.103) (2026-12-29)
+
+
+### Bug Fixes
+
+* update module github.com/d0ugal/promexporter to v1.14.79 ([cb3ceb7](https://github.com/d0ugal/mqtt-exporter/commit/cb3ceb7662c4bf7e30a2989f4d5381ee357f72ac))
+
 ## [1.26.102](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.101...v1.26.102) (2026-12-28)
 
 
