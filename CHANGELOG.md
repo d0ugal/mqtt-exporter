@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.26.104](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.103...v1.26.104) (2026-12-31)
+
+
+### Bug Fixes
+
+* update module github.com/cloudwego/base64x to v0.1.8 ([6e693e2](https://github.com/d0ugal/mqtt-exporter/commit/6e693e2bfd7e49a0beb8ee0d46b1fab36dae0dfd))
+* update module github.com/d0ugal/promexporter to v1.14.80 ([06b9525](https://github.com/d0ugal/mqtt-exporter/commit/06b9525e97c251c7aa8557e2f0a41dc127050769))
+* update module github.com/gin-contrib/sse to v1.3.0 ([3d9f233](https://github.com/d0ugal/mqtt-exporter/commit/3d9f233bf0222f64f2249f1b251f0ec25bb8a742))
+
 ## [1.26.103](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.102...v1.26.103) (2026-12-29)
 
 
