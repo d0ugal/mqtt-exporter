@@ -61,7 +61,7 @@ func (mc *MQTTCollector) run(ctx context.Context) {
 		}
 
 		select {
-		case <-spanCtx.Done():
+		case <-ctx.Done():
 			slog.Info("Shutting down MQTT collector")
 
 			if collectorSpan != nil {
@@ -110,7 +110,7 @@ func (mc *MQTTCollector) run(ctx context.Context) {
 			}).Inc()
 
 			select {
-			case <-spanCtx.Done():
+			case <-ctx.Done():
 				if collectorSpan != nil {
 					collectorSpan.End()
 				}
@@ -171,7 +171,7 @@ func (mc *MQTTCollector) run(ctx context.Context) {
 
 		// Wait for connection to be lost or context cancellation
 		select {
-		case <-spanCtx.Done():
+		case <-ctx.Done():
 			slog.Info("Shutting down MQTT collector")
 
 			if collectorSpan != nil {
@@ -241,11 +241,10 @@ func (mc *MQTTCollector) connect(ctx context.Context) error {
 	opts.SetKeepAlive(mc.config.MQTT.KeepAlive.Duration)
 	opts.SetConnectTimeout(mc.config.MQTT.ConnectTimeout.Duration)
 
-	// Enhanced connection robustness settings
-	opts.SetAutoReconnect(true)
-	opts.SetConnectRetry(true)
-	opts.SetConnectRetryInterval(5 * time.Second)
-	opts.SetMaxReconnectInterval(30 * time.Second)
+	// run() does the retrying, so that every failed attempt is reported. The
+	// client's own retry would block Connect until the broker appeared.
+	opts.SetAutoReconnect(false)
+	opts.SetConnectRetry(false)
 	opts.SetPingTimeout(10 * time.Second)
 	opts.SetWriteTimeout(10 * time.Second)
 	opts.SetResumeSubs(true) // Resume subscriptions after reconnection
