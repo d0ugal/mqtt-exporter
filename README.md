@@ -148,7 +148,7 @@ For containerized deployments, you can configure the application entirely throug
 
 All environment variables are prefixed with `MQTT_EXPORTER_`:
 
-- `MQTT_EXPORTER_MQTT_BROKER` - MQTT broker address (required)
+- `MQTT_EXPORTER_MQTT_BROKER` - MQTT broker address (required), as `host:port` or a URL. Use `mqtts://host:8883` to connect over TLS
 - `MQTT_EXPORTER_MQTT_CLIENT_ID` - MQTT client ID (default: "mqtt-exporter")
 - `MQTT_EXPORTER_MQTT_USERNAME` - MQTT username (optional)
 - `MQTT_EXPORTER_MQTT_PASSWORD` - MQTT password (optional)

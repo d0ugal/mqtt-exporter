@@ -3,6 +3,7 @@ package config
 import (
 	"fmt"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -13,6 +14,9 @@ import (
 
 // Duration uses promexporter Duration type
 type Duration = promexporter_config.Duration
+
+// brokerSchemes are the broker URL schemes the MQTT client can connect to.
+var brokerSchemes = []string{"mqtt", "tcp", "mqtts", "ssl", "tls", "ws", "wss", "unix"}
 
 type Config struct {
 	promexporter_config.BaseConfig
@@ -108,7 +112,7 @@ func applyEnvVars(cfg *Config) {
 	}
 
 	if topicsStr := os.Getenv("MQTT_EXPORTER_MQTT_TOPICS"); topicsStr != "" {
-		cfg.MQTT.Topics = strings.Split(topicsStr, ",")
+		cfg.MQTT.Topics = ParseStringList(topicsStr)
 	}
 
 	if qosStr := os.Getenv("MQTT_EXPORTER_MQTT_QOS"); qosStr != "" {
@@ -249,6 +253,10 @@ func (c *Config) validateMetricsConfig() error {
 func (c *Config) validateMQTTConfig() error {
 	if c.MQTT.Broker == "" {
 		return fmt.Errorf("mqtt broker is required")
+	}
+
+	if scheme, _, found := strings.Cut(c.MQTT.Broker, "://"); found && !slices.Contains(brokerSchemes, scheme) {
+		return fmt.Errorf("mqtt broker has unsupported scheme %q (use one of %s)", scheme, strings.Join(brokerSchemes, ", "))
 	}
 
 	if c.MQTT.ClientID == "" {

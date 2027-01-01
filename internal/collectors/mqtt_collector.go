@@ -229,7 +229,9 @@ func (mc *MQTTCollector) connect(ctx context.Context) error {
 	configStart := time.Now()
 
 	opts := MQTT.NewClientOptions()
-	opts.AddBroker(fmt.Sprintf("tcp://%s", mc.config.MQTT.Broker))
+	// The broker may be "host:port" or a URL: paho adds tcp:// if there is no
+	// scheme, and uses TLS for ssl:// and mqtts://.
+	opts.AddBroker(mc.config.MQTT.Broker)
 	opts.SetClientID(mc.config.MQTT.ClientID)
 
 	if mc.config.MQTT.Username != "" {
