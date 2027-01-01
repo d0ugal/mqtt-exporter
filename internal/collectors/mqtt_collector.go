@@ -2,6 +2,7 @@ package collectors
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"sync"
@@ -15,6 +16,12 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"go.opentelemetry.io/otel/attribute"
 )
+
+// subscriptionRefused is the SUBACK return code for a topic the broker will
+// not let this client subscribe to.
+const subscriptionRefused = 0x80
+
+var errSubscriptionRefused = errors.New("subscription refused by the broker")
 
 type MQTTCollector struct {
 	config         *config.Config
@@ -128,9 +135,6 @@ func (mc *MQTTCollector) run(ctx context.Context) {
 			}
 		}
 
-		// Reset reconnect delay on successful connection
-		reconnectDelay = time.Second
-
 		slog.Info("Connected to MQTT broker", "broker", mc.config.MQTT.Broker)
 
 		if collectorSpan != nil {
@@ -155,13 +159,28 @@ func (mc *MQTTCollector) run(ctx context.Context) {
 				"error_type": "subscribe",
 			}).Inc()
 
-			// Disconnect and retry
+			mc.metrics.MQTTConnectionStatus.With(prometheus.Labels{
+				"broker": mc.config.MQTT.Broker,
+			}).Set(0)
+
+			// Disconnect and retry. The broker accepted the connection, so without
+			// a delay this would reconnect as fast as the broker can answer.
 			if mc.client != nil {
 				mc.client.Disconnect(250)
 			}
 
+			select {
+			case <-ctx.Done():
+				return
+			case <-time.After(reconnectDelay):
+				reconnectDelay = minDuration(reconnectDelay*2, maxReconnectDelay)
+			}
+
 			continue
 		}
+
+		// Reset reconnect delay once messages can arrive
+		reconnectDelay = time.Second
 
 		// Connection and subscription successful - end the connection span
 		if collectorSpan != nil {
@@ -265,6 +284,12 @@ func (mc *MQTTCollector) connect(ctx context.Context) error {
 	opts.SetConnectionLostHandler(mc.onConnectionLost)
 	opts.SetDefaultPublishHandler(mc.onMessageReceived)
 
+	// Forget a loss of the previous connection, or it would end this one.
+	select {
+	case <-mc.connectionLost:
+	default:
+	}
+
 	mc.client = MQTT.NewClient(opts)
 
 	// Connect to broker
@@ -351,7 +376,8 @@ func (mc *MQTTCollector) subscribeToTopics(ctx context.Context) error {
 			defer topicSpan.End()
 		}
 
-		if token := mc.client.Subscribe(topic, byte(mc.config.MQTT.QoS), nil); token.Wait() && token.Error() != nil { //nolint:gosec // G115: QoS is always 0, 1, or 2; no overflow possible
+		token := mc.client.Subscribe(topic, byte(mc.config.MQTT.QoS), nil) //nolint:gosec // G115: QoS is always 0, 1, or 2; no overflow possible
+		if token.Wait() && token.Error() != nil {
 			subscribeDuration := time.Since(subscribeStart)
 
 			if topicSpan != nil {
@@ -366,6 +392,25 @@ func (mc *MQTTCollector) subscribeToTopics(ctx context.Context) error {
 		}
 
 		subscribeDuration := time.Since(subscribeStart)
+
+		// The client does not treat a refusal as an error. The other topics may
+		// still be allowed, so carry on with them.
+		if subscribed, ok := token.(*MQTT.SubscribeToken); ok && subscribed.Result()[topic] == subscriptionRefused {
+			topicsFailed++
+
+			slog.Error("Broker refused the subscription, check its access control", "topic", topic)
+			mc.metrics.MQTTConnectionErrors.With(prometheus.Labels{
+				"broker":     mc.config.MQTT.Broker,
+				"error_type": "subscribe_refused",
+			}).Inc()
+
+			if topicSpan != nil {
+				topicSpan.RecordError(errSubscriptionRefused, attribute.String("topic", topic))
+			}
+
+			continue
+		}
+
 		topicsSubscribed++
 
 		if topicSpan != nil {
@@ -389,6 +434,10 @@ func (mc *MQTTCollector) subscribeToTopics(ctx context.Context) error {
 		span.AddEvent("all_subscriptions_completed",
 			attribute.Int("topics_subscribed", topicsSubscribed),
 		)
+	}
+
+	if topicsSubscribed == 0 && topicsFailed > 0 {
+		return errSubscriptionRefused
 	}
 
 	return nil
