@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.26.105](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.104...v1.26.105) (2027-01-01)
+
+
+### Bug Fixes
+
+* accept broker URLs, as the README documents ([e9ed57c](https://github.com/d0ugal/mqtt-exporter/commit/e9ed57c615128da6b31b151163d7e8790259ec5c))
+* report an unreachable broker and stop when asked ([e6298ea](https://github.com/d0ugal/mqtt-exporter/commit/e6298ea7c4ef2da910c80941097efb0a3f1bd709))
+* report refused subscriptions and slow down retries ([8118539](https://github.com/d0ugal/mqtt-exporter/commit/8118539dea33cfe975158e0a042127a249cd09b0))
+* update module github.com/d0ugal/promexporter to v1.14.81 ([bb5ead5](https://github.com/d0ugal/mqtt-exporter/commit/bb5ead51b975393008077a6213d0f9762d60a42c))
+
 ## [1.26.104](https://github.com/d0ugal/mqtt-exporter/compare/v1.26.103...v1.26.104) (2026-12-31)
 
 
